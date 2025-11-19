@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo Profissional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,101.3C1248,85,1344,75,1392,69.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            opacity: 0.3;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 8px;
+            height: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .info-item strong {
+            color: #667eea;
+            min-width: 80px;
+        }
+
+        .experience-item, .education-item {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .experience-item:hover, .education-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+
+        .experience-item h3, .education-item h3 {
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 1.3em;
+        }
+
+        .experience-item .company, .education-item .institution {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .experience-item .period, .education-item .period {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+
+        .experience-item ul, .education-item ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .experience-item li, .education-item li {
+            margin-bottom: 5px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .skill-item h4 {
+            margin-bottom: 10px;
+            color: inherit;
+        }
+
+        .skill-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .skill-item:hover .skill-bar {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .languages {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .language-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .language-item:hover {
+            transform: scale(1.1);
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+        }
+
+        .print-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .print-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .print-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .content {
+                padding: 20px;
+            }
+            .section-title {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="profile-img">LP</div>
+            <h1>Lucas Pereira</h1>
+            <p>Desenvolvedor Full Stack</p>
+        </div>
+
+        <div class="content">
+            <!-- Informações de Contato -->
+            <div class="section">
+                <h2 class="section-title">Informações de Contato</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Email:</strong>
+                        <span>lucas.pereira@email.com</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Telefone:</strong>
+                        <span>(11) 98765-4321</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>LinkedIn:</strong>
+                        <span>linkedin.com/in/lucaspereira</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>GitHub:</strong>
+                        <span>github.com/lucaspereira</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Localização:</strong>
+                        <span>São Paulo, SP</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Website:</strong>
+                        <span>lucaspereira.dev</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumo Profissional -->
+            <div class="section">
+                <h2 class="section-title">Resumo Profissional</h2>
+                <p style="line-height: 1.8; color: #555;">
+                    Desenvolvedor Full Stack com mais de 5 anos de experiência em desenvolvimento de aplicações web e mobile. 
+                    Especializado em JavaScript, React, Node.js e Python. Apaixonado por criar soluções inovadoras e escaláveis 
+                    que impactam positivamente a experiência do usuário. Experiência em metodologias ágeis, trabalho em equipe 
+                    e liderança de projetos técnicos.
+                </p>
+            </div>
+
+            <!-- Experiência Profissional -->
+            <div class="section">
+                <h2 class="section-title">Experiência Profissional</h2>
+                
+                <div class="experience-item">
+                    <h3>Desenvolvedor Full Stack Sênior</h3>
+                    <div class="company">Tech Solutions Ltda</div>
+                    <div class="period">Janeiro 2022 - Presente</div>
+                    <ul>
+                        <li>Desenvolvimento de aplicações web usando React, Node.js e PostgreSQL</li>
+                        <li>Liderança técnica de equipe de 5 desenvolvedores</li>
+                        <li>Implementação de arquitetura de microserviços, reduzindo tempo de resposta em 40%</li>
+                        <li>Mentoria de desenvolvedores júnior e revisão de código</li>
+                        <li>Integração de APIs RESTful e GraphQL</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Desenvolvedor Full Stack</h3>
+                    <div class="company">Digital Innovations</div>
+                    <div class="period">Março 2020 - Dezembro 2021</div>
+                    <ul>
+                        <li>Desenvolvimento de plataforma e-commerce com React e Node.js</li>
+                        <li>Implementação de sistema de pagamentos integrado</li>
+                        <li>Otimização de performance, melhorando velocidade de carregamento em 60%</li>
+                        <li>Desenvolvimento de testes automatizados com Jest e Cypress</li>
+                    </ul>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Desenvolvedor Front-end</h3>
+                    <div class="company">StartUp Criativa</div>
+                    <div class="period">Janeiro 2019 - Fevereiro 2020</div>
+                    <ul>
+                        <li>Criação de interfaces responsivas com React e TypeScript</li>
+                        <li>Implementação de design system da empresa</li>
+                        <li>Colaboração com equipe de UX/UI para melhorar experiência do usuário</li>
+                        <li>Desenvolvimento de componentes reutilizáveis</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Formação Acadêmica -->
+            <div class="section">
+                <h2 class="section-title">Formação Acadêmica</h2>
+                
+                <div class="education-item">
+                    <h3>Bacharelado em Ciência da Computação</h3>
+                    <div class="institution">Universidade de São Paulo (USP)</div>
+                    <div class="period">2015 - 2018</div>
+                    <ul>
+                        <li>Foco em Engenharia de Software e Desenvolvimento Web</li>
+                        <li>Projeto de conclusão: Sistema de gerenciamento acadêmico</li>
+                    </ul>
+                </div>
+
+                <div class="education-item">
+                    <h3>Pós-graduação em Arquitetura de Software</h3>
+                    <div class="institution">FIAP</div>
+                    <div class="period">2019 - 2020</div>
+                    <ul>
+                        <li>Especialização em microserviços e cloud computing</li>
+                        <li>Certificação AWS Solutions Architect</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Habilidades Técnicas -->
+            <div class="section">
+                <h2 class="section-title">Habilidades Técnicas</h2>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <h4>JavaScript / TypeScript</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <h4>React / Next.js</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Node.js / Express</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Python / Django</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <h4>SQL / PostgreSQL</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 82%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <h4>MongoDB</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Docker / Kubernetes</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 78%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <h4>AWS / Cloud</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Git / GitHub</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <h4>Agile / Scrum</h4>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 87%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Idiomas -->
+            <div class="section">
+                <h2 class="section-title">Idiomas</h2>
+                <div class="languages">
+                    <div class="language-item">Português - Nativo</div>
+                    <div class="language-item">Inglês - Avançado</div>
+                    <div class="language-item">Espanhol - Intermediário</div>
+                </div>
+            </div>
+
+            <!-- Certificações -->
+            <div class="section">
+                <h2 class="section-title">Certificações</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span>AWS Certified Solutions Architect</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Professional Scrum Master (PSM I)</span>
+                    </div>
+                    <div class="info-item">
+                        <span>MongoDB Certified Developer</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Google Cloud Professional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <button class="print-btn" onclick="window.print()">Imprimir / Salvar PDF</button>
+            <p style="margin-top: 20px;">© 2025 Lucas Pereira - Todos os direitos reservados</p>
+        </div>
+    </div>
+
+    <script>
+        // Animação das barras de habilidades ao carregar a página
+        window.addEventListener('load', () => {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 100);
+            });
+        });
+
+        // Efeito de hover suave
+        document.querySelectorAll('.info-item, .experience-item, .education-item, .skill-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.3s ease';
+            });
+        });
+    </script>
+</body>
+</html>
