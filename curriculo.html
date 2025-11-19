@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo Profissional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @media print {
+            body { font-size: 12px; }
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="max-w-4xl mx-auto bg-white shadow-lg">
+        <!-- Header -->
+        <header class="bg-blue-600 text-white p-8">
+            <div class="flex flex-col md:flex-row items-center md:items-start">
+                <div class="md:mr-8 mb-4 md:mb-0">
+                    <h1 class="text-3xl font-bold">João Silva</h1>
+                    <h2 class="text-xl mt-1">Desenvolvedor Full Stack</h2>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-sm">📧 joao.silva@email.com</p>
+                    <p class="text-sm">📱 (11) 99999-9999</p>
+                    <p class="text-sm">📍 São Paulo, SP</p>
+                    <p class="text-sm">🔗 linkedin.com/in/joaosilva</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Professional Summary -->
+        <section class="p-8 border-b">
+            <h3 class="text-2xl font-semibold text-gray-800 mb-4">Resumo Profissional</h3>
+            <p class="text-gray-700 leading-relaxed">
+                Desenvolvedor Full Stack com 5 anos de experiência em desenvolvimento web e mobile.
+                Especializado em tecnologias JavaScript, React, Node.js e Python. Apaixonado por criar
+                soluções inovadoras e eficientes, com foco em experiência do usuário e performance.
+            </p>
+        </section>
+
+        <!-- Experience -->
+        <section class="p-8 border-b">
+            <h3 class="text-2xl font-semibold text-gray-800 mb-6">Experiência Profissional</h3>
+
+            <div class="mb-6">
+                <div class="flex flex-col md:flex-row md:justify-between mb-2">
+                    <h4 class="text-xl font-medium text-gray-800">Desenvolvedor Senior</h4>
+                    <span class="text-gray-600">Jan 2022 - Presente</span>
+                </div>
+                <p class="text-blue-600 font-medium mb-2">TechCorp Solutions, São Paulo</p>
+                <ul class="text-gray-700 list-disc list-inside space-y-1">
+                    <li>Liderança de equipe de desenvolvimento em projetos React e Node.js</li>
+                    <li>Implementação de APIs RESTful e GraphQL</li>
+                    <li>Otimização de performance e redução de tempo de carregamento em 40%</li>
+                    <li>Mentoria de desenvolvedores juniores</li>
+                </ul>
+            </div>
+
+            <div class="mb-6">
+                <div class="flex flex-col md:flex-row md:justify-between mb-2">
+                    <h4 class="text-xl font-medium text-gray-800">Desenvolvedor Full Stack</h4>
+                    <span class="text-gray-600">Mar 2019 - Dez 2021</span>
+                </div>
+                <p class="text-blue-600 font-medium mb-2">WebDev Agency, São Paulo</p>
+                <ul class="text-gray-700 list-disc list-inside space-y-1">
+                    <li>Desenvolvimento de aplicações web responsivas usando React e Vue.js</li>
+                    <li>Criação de backends escaláveis com Express.js e MongoDB</li>
+                    <li>Integração com APIs de terceiros (Stripe, AWS)</li>
+                    <li>Participação em code reviews e implementação de melhores práticas</li>
+                </ul>
+            </div>
+
+            <div>
+                <div class="flex flex-col md:flex-row md:justify-between mb-2">
+                    <h4 class="text-xl font-medium text-gray-800">Desenvolvedor Junior</h4>
+                    <span class="text-gray-600">Jun 2018 - Fev 2019</span>
+                </div>
+                <p class="text-blue-600 font-medium mb-2">StartupTech, São Paulo</p>
+                <ul class="text-gray-700 list-disc list-inside space-y-1">
+                    <li>Desenvolvimento de features front-end com HTML, CSS e JavaScript</li>
+                    <li>Manutenção e debugging de aplicações existentes</li>
+                    <li>Colaboração com designers para implementação de UI/UX</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section class="p-8 border-b">
+            <h3 class="text-2xl font-semibold text-gray-800 mb-6">Formação Acadêmica</h3>
+
+            <div class="mb-4">
+                <div class="flex flex-col md:flex-row md:justify-between mb-2">
+                    <h4 class="text-xl font-medium text-gray-800">Bacharelado em Ciência da Computação</h4>
+                    <span class="text-gray-600">2014 - 2018</span>
+                </div>
+                <p class="text-blue-600 font-medium">Universidade de São Paulo (USP)</p>
+                <p class="text-gray-700">TCC: "Desenvolvimento de Aplicações Web Escaláveis com Microserviços"</p>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="p-8 border-b">
+            <h3 class="text-2xl font-semibold text-gray-800 mb-6">Competências Técnicas</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="bg-blue-50 p-3 rounded">
+                    <h5 class="font-medium text-blue-800">Frontend</h5>
+                    <p class="text-sm text-gray-600">React, Vue.js, HTML5, CSS3, JavaScript</p>
+                </div>
+                <div class="bg-green-50 p-3 rounded">
+                    <h5 class="font-medium text-green-800">Backend</h5>
+                    <p class="text-sm text-gray-600">Node.js, Express.js, Python, Django</p>
+                </div>
+                <div class="bg-purple-50 p-3 rounded">
+                    <h5 class="font-medium text-purple-800">Banco de Dados</h5>
+                    <p class="text-sm text-gray-600">MongoDB, PostgreSQL, MySQL</p>
+                </div>
+                <div class="bg-yellow-50 p-3 rounded">
+                    <h5 class="font-medium text-yellow-800">Ferramentas</h5>
+                    <p class="text-sm text-gray-600">Git, Docker, AWS, Linux</p>
+                </div>
+                <div class="bg-red-50 p-3 rounded">
+                    <h5 class="font-medium text-red-800">Metodologias</h5>
+                    <p class="text-sm text-gray-600">Agile, Scrum, TDD</p>
+                </div>
+                <div class="bg-indigo-50 p-3 rounded">
+                    <h5 class="font-medium text-indigo-800">Outros</h5>
+                    <p class="text-sm text-gray-600">TypeScript, GraphQL, REST APIs</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Languages -->
+        <section class="p-8">
+            <h3 class="text-2xl font-semibold text-gray-800 mb-6">Idiomas</h3>
+            <div class="space-y-2">
+                <div class="flex justify-between">
+                    <span class="font-medium">Português</span>
+                    <span class="text-gray-600">Nativo</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="font-medium">Inglês</span>
+                    <span class="text-gray-600">Fluente</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="font-medium">Espanhol</span>
+                    <span class="text-gray-600">Intermediário</span>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
