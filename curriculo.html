@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo Profissional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin: 0 auto 20px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            font-weight: 700;
+            color: #667eea;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+            font-size: 0.95em;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .content {
+            padding: 50px;
+        }
+
+        .section {
+            margin-bottom: 45px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #f5576c;
+        }
+
+        .about-text {
+            line-height: 1.8;
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        .experience-item, .education-item {
+            margin-bottom: 30px;
+            padding-left: 25px;
+            border-left: 3px solid #e0e0e0;
+            position: relative;
+        }
+
+        .experience-item::before, .education-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 5px;
+            width: 13px;
+            height: 13px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #667eea;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .item-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .item-company {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .item-date {
+            background: #f0f0f0;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .item-description {
+            color: #666;
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+
+        .item-description ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .item-description li {
+            margin-bottom: 8px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .skill-category h3 {
+            font-size: 1.1em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #555;
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .languages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .language-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .language-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .language-level {
+            color: #667eea;
+            font-size: 0.95em;
+        }
+
+        .print-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .print-button {
+                display: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                padding: 30px 25px;
+            }
+
+            .header {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .subtitle {
+                font-size: 1.1em;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .item-header {
+                flex-direction: column;
+            }
+
+            .print-button {
+                bottom: 20px;
+                right: 20px;
+                padding: 12px 24px;
+            }
+        }
+
+        .editable {
+            cursor: text;
+            transition: background 0.2s ease;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        .editable:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .editable:focus {
+            outline: 2px solid #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="profile-img">LP</div>
+            <h1 class="editable" contenteditable="true">Lucas Pereira</h1>
+            <div class="subtitle editable" contenteditable="true">Desenvolvedor Full Stack</div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <span class="editable" contenteditable="true">lucas.pereira@email.com</span>
+                </div>
+                <div class="contact-item">
+                    <span>📱</span>
+                    <span class="editable" contenteditable="true">(11) 98765-4321</span>
+                </div>
+                <div class="contact-item">
+                    <span>📍</span>
+                    <span class="editable" contenteditable="true">São Paulo, SP</span>
+                </div>
+                <div class="contact-item">
+                    <span>💼</span>
+                    <span class="editable" contenteditable="true">linkedin.com/in/lucaspereira</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="section">
+                <h2 class="section-title">Sobre Mim</h2>
+                <p class="about-text editable" contenteditable="true">
+                    Desenvolvedor Full Stack com mais de 5 anos de experiência em desenvolvimento de aplicações web e mobile. 
+                    Especializado em JavaScript, React, Node.js e tecnologias cloud. Apaixonado por criar soluções inovadoras 
+                    e escaláveis que impactam positivamente a experiência do usuário. Busco constantemente aprimorar minhas 
+                    habilidades técnicas e contribuir para projetos desafiadores que promovam crescimento profissional e 
+                    agreguem valor ao negócio.
+                </p>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Experiência Profissional</h2>
+                
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title editable" contenteditable="true">Desenvolvedor Full Stack Sênior</div>
+                            <div class="item-company editable" contenteditable="true">Tech Solutions Ltda</div>
+                        </div>
+                        <div class="item-date editable" contenteditable="true">Jan 2022 - Presente</div>
+                    </div>
+                    <div class="item-description editable" contenteditable="true">
+                        <ul>
+                            <li>Liderança técnica de equipe de 5 desenvolvedores em projetos de grande escala</li>
+                            <li>Desenvolvimento de aplicações web usando React, TypeScript e Node.js</li>
+                            <li>Implementação de arquitetura de microserviços com Docker e Kubernetes</li>
+                            <li>Redução de 40% no tempo de carregamento através de otimizações de performance</li>
+                            <li>Mentoria de desenvolvedores júnior e code reviews</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title editable" contenteditable="true">Desenvolvedor Full Stack</div>
+                            <div class="item-company editable" contenteditable="true">Inovação Digital S.A.</div>
+                        </div>
+                        <div class="item-date editable" contenteditable="true">Mar 2020 - Dez 2021</div>
+                    </div>
+                    <div class="item-description editable" contenteditable="true">
+                        <ul>
+                            <li>Desenvolvimento de APIs RESTful com Node.js e Express</li>
+                            <li>Criação de interfaces responsivas com React e Material-UI</li>
+                            <li>Integração com serviços AWS (S3, Lambda, RDS)</li>
+                            <li>Implementação de testes automatizados com Jest e Cypress</li>
+                            <li>Participação ativa em metodologias ágeis (Scrum)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title editable" contenteditable="true">Desenvolvedor Front-end</div>
+                            <div class="item-company editable" contenteditable="true">StartUp Web</div>
+                        </div>
+                        <div class="item-date editable" contenteditable="true">Jun 2019 - Fev 2020</div>
+                    </div>
+                    <div class="item-description editable" contenteditable="true">
+                        <ul>
+                            <li>Desenvolvimento de interfaces web modernas e responsivas</li>
+                            <li>Trabalho com HTML5, CSS3, JavaScript e Vue.js</li>
+                            <li>Colaboração com designers para implementação de UI/UX</li>
+                            <li>Otimização de SEO e acessibilidade</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Formação Acadêmica</h2>
+                
+                <div class="education-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title editable" contenteditable="true">Bacharelado em Ciência da Computação</div>
+                            <div class="item-company editable" contenteditable="true">Universidade de São Paulo (USP)</div>
+                        </div>
+                        <div class="item-date editable" contenteditable="true">2015 - 2019</div>
+                    </div>
+                    <div class="item-description editable" contenteditable="true">
+                        Formação completa em Ciência da Computação com ênfase em Engenharia de Software e Desenvolvimento Web.
+                    </div>
+                </div>
+
+                <div class="education-item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title editable" contenteditable="true">Pós-graduação em Arquitetura de Software</div>
+                            <div class="item-company editable" contenteditable="true">FIAP</div>
+                        </div>
+                        <div class="item-date editable" contenteditable="true">2021 - 2022</div>
+                    </div>
+                    <div class="item-description editable" contenteditable="true">
+                        Especialização em arquitetura de sistemas, microserviços, cloud computing e boas práticas de desenvolvimento.
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Habilidades Técnicas</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h3>Front-end</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag editable" contenteditable="true">React</span>
+                            <span class="skill-tag editable" contenteditable="true">TypeScript</span>
+                            <span class="skill-tag editable" contenteditable="true">JavaScript</span>
+                            <span class="skill-tag editable" contenteditable="true">HTML5</span>
+                            <span class="skill-tag editable" contenteditable="true">CSS3</span>
+                            <span class="skill-tag editable" contenteditable="true">Vue.js</span>
+                            <span class="skill-tag editable" contenteditable="true">Next.js</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>Back-end</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag editable" contenteditable="true">Node.js</span>
+                            <span class="skill-tag editable" contenteditable="true">Express</span>
+                            <span class="skill-tag editable" contenteditable="true">Python</span>
+                            <span class="skill-tag editable" contenteditable="true">Django</span>
+                            <span class="skill-tag editable" contenteditable="true">REST API</span>
+                            <span class="skill-tag editable" contenteditable="true">GraphQL</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>Banco de Dados</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag editable" contenteditable="true">PostgreSQL</span>
+                            <span class="skill-tag editable" contenteditable="true">MongoDB</span>
+                            <span class="skill-tag editable" contenteditable="true">MySQL</span>
+                            <span class="skill-tag editable" contenteditable="true">Redis</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3>DevOps & Cloud</h3>
+                        <div class="skill-tags">
+                            <span class="skill-tag editable" contenteditable="true">Docker</span>
+                            <span class="skill-tag editable" contenteditable="true">Kubernetes</span>
+                            <span class="skill-tag editable" contenteditable="true">AWS</span>
+                            <span class="skill-tag editable" contenteditable="true">CI/CD</span>
+                            <span class="skill-tag editable" contenteditable="true">Git</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Idiomas</h2>
+                <div class="languages">
+                    <div class="language-item">
+                        <div class="language-name editable" contenteditable="true">Português</div>
+                        <div class="language-level editable" contenteditable="true">Nativo</div>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name editable" contenteditable="true">Inglês</div>
+                        <div class="language-level editable" contenteditable="true">Fluente</div>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name editable" contenteditable="true">Espanhol</div>
+                        <div class="language-level editable" contenteditable="true">Intermediário</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <button class="print-button" onclick="window.print()">🖨️ Imprimir / Salvar PDF</button>
+
+    <script>
+        // Salvar alterações no localStorage
+        document.querySelectorAll('.editable').forEach(element => {
+            const key = element.textContent.trim().substring(0, 30);
+            
+            // Carregar conteúdo salvo
+            const saved = localStorage.getItem(key);
+            if (saved) {
+                element.textContent = saved;
+            }
+
+            // Salvar ao editar
+            element.addEventListener('blur', function() {
+                localStorage.setItem(key, this.textContent);
+            });
+        });
+
+        // Animação suave ao carregar
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.6s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
